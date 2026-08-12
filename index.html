@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PANDU | Digital Appendix</title>
+  <meta name="description" content="Lampiran digital proposal PANDU: ringkasan survei, proyeksi finansial, dan lampiran visual pendukung." />
+  <meta name="theme-color" content="#0f2b46" />
+  <link rel="icon" href="assets/logo-mark.png" />
+  <style>
+    :root{
+      --bg:#f5f8fc;
+      --surface:#ffffff;
+      --surface-soft:#f8fbff;
+      --text:#16324f;
+      --muted:#5f7389;
+      --line:#dbe6f2;
+      --brand:#113867;
+      --brand-2:#16a085;
+      --accent:#ff8a00;
+      --lime:#b9f45c;
+      --shadow:0 20px 60px rgba(18,46,79,.12);
+      --radius:24px;
+      --radius-sm:16px;
+      --max:1200px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(159,235,97,.16), transparent 28%),
+        linear-gradient(180deg, #f7fbff 0%, #f4f8fc 42%, #edf3f9 100%);
+    }
+    img{display:block;max-width:100%}
+    a{color:inherit;text-decoration:none}
+    .shell{width:min(calc(100% - 32px), var(--max));margin-inline:auto}
+
+    .topbar{
+      position:sticky; top:0; z-index:40; backdrop-filter: blur(14px);
+      background:rgba(245,248,252,.84); border-bottom:1px solid rgba(219,230,242,.9)
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:14px;min-width:0}
+    .brand img{width:172px;max-width:38vw;border-radius:14px;box-shadow:0 6px 20px rgba(16,55,95,.08)}
+    .brand-copy{display:none}
+    .menu{display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-content:flex-end}
+    .menu a{font-size:14px;color:var(--muted);font-weight:600}
+    .menu a:hover{color:var(--brand)}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      padding:14px 18px;border-radius:999px;font-weight:700;border:1px solid transparent;
+      transition:.22s ease; cursor:pointer; white-space:nowrap
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn-primary{background:var(--brand);color:#fff;box-shadow:0 14px 30px rgba(17,56,103,.18)}
+    .btn-secondary{background:#ecf4ff;color:var(--brand);border-color:#cfe0f5}
+    .btn-lime{background:var(--lime);color:#10273b;box-shadow:0 16px 34px rgba(137,197,47,.2)}
+
+    .hero{padding:34px 0 26px}
+    .hero-grid{display:grid;grid-template-columns:1.03fr .97fr;gap:28px;align-items:stretch}
+    .card{
+      background:var(--surface); border:1px solid rgba(219,230,242,.9); border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+    .hero-copy{padding:34px}
+    .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-2);font-weight:800;margin-bottom:14px}
+    h1{font-size:clamp(34px, 5vw, 64px); line-height:.96; margin:0 0 18px; letter-spacing:-.04em}
+    h1 .brandword{color:#73b620}
+    .lead{font-size:18px;line-height:1.75;color:var(--muted);margin:0 0 20px;max-width:58ch}
+    .chip-row{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 28px}
+    .chip{padding:11px 13px;border-radius:999px;background:#f3f8fd;border:1px solid #dce8f4;color:var(--brand);font-size:13px;font-weight:700}
+    .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+    .hero-media{padding:18px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#fdfefe 0%,#f5fafe 100%)}
+    .hero-media .shot{
+      width:100%; border-radius:22px; overflow:hidden; border:1px solid #dae5f2; background:#ffffff;
+      box-shadow:0 14px 34px rgba(15,43,70,.09)
+    }
+    .hero-media figcaption{display:flex;justify-content:space-between;gap:20px;padding:14px 18px;color:var(--muted);font-size:14px;background:#fff}
+    .hero-media figcaption strong{display:block;color:var(--brand)}
+
+    .summary{padding:8px 0 20px}
+    .summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .summary-item{padding:22px;background:rgba(255,255,255,.78);border:1px solid #dbe6f2;border-radius:20px}
+    .summary-item strong{display:block;font-size:28px;letter-spacing:-.03em;margin-bottom:6px}
+    .summary-item span{display:block;color:var(--muted);line-height:1.5;font-size:14px}
+
+    .section{padding:26px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px}
+    .section-head h2{margin:0;font-size:clamp(28px,3vw,40px);letter-spacing:-.035em}
+    .section-head p{margin:10px 0 0;color:var(--muted);max-width:72ch;line-height:1.7}
+
+    .kpi-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-bottom:16px}
+    .kpi{padding:20px;border-radius:20px;background:var(--surface);border:1px solid #dbe6f2}
+    .kpi .label{color:var(--muted);font-size:13px;font-weight:700;margin-bottom:8px}
+    .kpi .value{font-size:24px;font-weight:800;line-height:1.1;letter-spacing:-.03em}
+    .kpi .detail{margin-top:8px;font-size:13px;color:var(--brand-2);font-weight:700}
+
+    .chart-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .chart-card{padding:22px 22px 18px}
+    .chart-title{font-size:19px;font-weight:800;letter-spacing:-.02em;margin:0 0 6px}
+    .chart-sub{font-size:14px;color:var(--muted);margin-bottom:18px;line-height:1.6}
+    .note{margin-top:16px;padding:14px 16px;border-radius:18px;background:#f5f9fe;color:#57708b;line-height:1.65;font-size:14px;border:1px solid #e0ebf6}
+
+    .bars{height:250px;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:12px;align-items:end;padding-top:10px}
+    .bar-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;height:100%}
+    .bar-track{height:100%;width:100%;display:flex;align-items:end}
+    .bar{width:100%;border-radius:14px 14px 6px 6px;background:linear-gradient(180deg,#9ae05b 0%, #3fb28d 100%);position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+    .bar.alt{background:linear-gradient(180deg,#6fb3ff 0%, #124f92 100%)}
+    .bar .v{position:absolute;left:50%;transform:translateX(-50%);top:-24px;font-size:12px;font-weight:800;color:var(--brand);white-space:nowrap}
+    .bar-label{font-size:12px;text-align:center;line-height:1.35;color:var(--muted);font-weight:700}
+
+    .hbars{display:flex;flex-direction:column;gap:12px}
+    .hrow{display:grid;grid-template-columns:minmax(130px, 180px) 1fr auto;gap:12px;align-items:center}
+    .hrow .lab{font-size:13px;color:var(--muted);font-weight:700}
+    .htrack{height:14px;border-radius:999px;background:#edf4fb;overflow:hidden}
+    .hfill{height:100%;border-radius:999px;background:linear-gradient(90deg,#12a78c 0%, #9be15d 100%)}
+    .hval{font-size:13px;font-weight:800;color:var(--brand)}
+
+    .legend{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+    .legend span{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;font-weight:700}
+    .legend i{width:12px;height:12px;border-radius:999px;display:inline-block}
+    .linebox{background:#fbfdff;border:1px solid #e4edf6;border-radius:18px;padding:10px 10px 4px}
+    .linebox svg{width:100%;height:255px;display:block}
+    .axislabel{font-size:12px;fill:#6d7f92;font-weight:700}
+    .gridline{stroke:#e5edf6;stroke-width:1}
+    .line-a{fill:none;stroke:#0f4c92;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+    .line-b{fill:none;stroke:#27a884;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+    .point-a{fill:#0f4c92}
+    .point-b{fill:#27a884}
+    .zero-line{stroke:#b6c7d9;stroke-width:1.2;stroke-dasharray:5 5}
+
+    .donut-wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+    .donut{width:220px;aspect-ratio:1;flex:0 0 auto}
+    .donut circle{fill:none;stroke-width:38}
+    .donut-base{stroke:#eef4fa}
+    .dlegend{display:grid;gap:10px;flex:1;min-width:260px}
+    .dlegend .item{display:grid;grid-template-columns:14px 1fr auto;align-items:center;gap:10px;font-size:13px;color:var(--muted);font-weight:700}
+    .sw{width:14px;height:14px;border-radius:999px}
+
+    .filterbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+    .filter{padding:10px 14px;border-radius:999px;background:#ffffff;border:1px solid #d7e5f1;color:var(--muted);font-weight:800;font-size:13px;cursor:pointer}
+    .filter.active{background:#edf7ff;color:var(--brand);border-color:#bed6ea}
+    .appendix-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .appendix-card{overflow:hidden;display:flex;flex-direction:column;min-height:100%;cursor:pointer}
+    .appendix-thumb{
+      aspect-ratio:16/10;background:var(--surface-soft);display:flex;align-items:center;justify-content:center;
+      padding:16px;border-bottom:1px solid #e4ecf5
+    }
+    .appendix-thumb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:14px;box-shadow:0 8px 24px rgba(16,55,95,.08)}
+    .appendix-body{padding:18px}
+    .badge{display:inline-flex;padding:7px 10px;border-radius:999px;background:#eef7ff;color:#315b86;font-size:12px;font-weight:800;margin-bottom:12px}
+    .appendix-body h3{margin:0 0 8px;font-size:19px;letter-spacing:-.02em}
+    .appendix-body p{margin:0;color:var(--muted);line-height:1.65;font-size:14px}
+
+    .footer{padding:32px 0 50px;color:var(--muted)}
+    .footer-card{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 24px}
+
+    .modal,.loader{position:fixed;inset:0;display:none;z-index:80}
+    .modal.open,.loader.open{display:block}
+    .overlay{position:absolute;inset:0;background:rgba(16,39,61,.32);backdrop-filter:blur(6px)}
+    .modal-panel{
+      position:relative;z-index:1;width:min(calc(100% - 28px), 1320px);max-height:min(92vh, 980px);margin:20px auto;
+      background:var(--surface);border:1px solid #dce7f3;border-radius:28px;box-shadow:0 26px 70px rgba(15,43,70,.18);
+      overflow:hidden;display:grid;grid-template-columns:minmax(0, 1.55fr) minmax(360px, .8fr)
+    }
+    .modal-media{padding:20px;background:linear-gradient(180deg,#f9fcff 0%, #f2f7fb 100%);display:flex;align-items:center;justify-content:center;min-width:0}
+    .modal-stage{
+      width:100%;height:100%;min-height:420px;border-radius:24px;background:#f7fbff;border:1px solid #dbe7f2;
+      display:flex;align-items:center;justify-content:center;padding:18px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)
+    }
+    .modal-stage img{max-width:100%;max-height:68vh;object-fit:contain;border-radius:18px;box-shadow:0 14px 28px rgba(18,46,79,.07)}
+    .modal-copy{padding:28px 26px 24px;overflow:auto;position:relative}
+    .modal-copy .close{position:absolute;top:18px;right:14px;width:46px;height:46px;border:none;border-radius:999px;background:#f4f8fd;border:1px solid #d7e3ef;color:#385679;font-size:28px;cursor:pointer}
+    .modal-copy h3{font-size:clamp(30px,3vw,40px);line-height:1.08;letter-spacing:-.04em;margin:10px 0 14px;padding-right:58px}
+    .modal-copy p{color:var(--muted);line-height:1.75;margin:0 0 18px}
+    .relevance{padding:18px;border-radius:22px;background:#f2f7fc;border:1px solid #dae7f3;margin:22px 0}
+    .relevance .ttl{font-size:12px;letter-spacing:.12em;color:#29556d;text-transform:uppercase;font-weight:800;margin-bottom:8px}
+    .modal-actions{display:flex;gap:12px;flex-wrap:wrap}
+
+    .loader{background:rgba(9,24,38,.72);backdrop-filter:blur(10px)}
+    .loader-box{
+      position:absolute;inset:0;display:grid;place-items:center;padding:24px
+    }
+    .loader-card{
+      width:min(100%,540px); background:rgba(10,24,38,.88); color:#eff6fd; border:1px solid rgba(180,210,238,.18);
+      border-radius:28px; padding:28px 26px; box-shadow:0 24px 80px rgba(0,0,0,.22); text-align:center
+    }
+    .loader-mark{width:88px;height:88px;border-radius:22px;background:rgba(255,255,255,.04);display:grid;place-items:center;margin:0 auto 18px;border:1px solid rgba(196,223,249,.12)}
+    .loader-mark img{width:62px;height:62px;object-fit:contain}
+    .spinner{width:54px;height:54px;border-radius:999px;border:4px solid rgba(255,255,255,.12);border-top-color:#b9f45c;margin:0 auto 16px;animation:spin 1s linear infinite}
+    .loader-card h4{font-size:28px;letter-spacing:-.04em;margin:0 0 8px}
+    .loader-card p{margin:0;color:#b7c8d8;line-height:1.65}
+    .loader-sub{margin-top:14px;font-size:14px;color:#dbecfb;font-weight:700}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    @media (max-width: 1080px){
+      .hero-grid,.chart-grid,.appendix-grid,.modal-panel{grid-template-columns:1fr}
+      .summary-grid{grid-template-columns:repeat(2,1fr)}
+      .kpi-grid{grid-template-columns:repeat(3,1fr)}
+      .modal-copy{max-height:none}
+    }
+    @media (max-width: 720px){
+      .menu{display:none}
+      .brand img{width:150px}
+      .hero-copy,.chart-card,.footer-card,.modal-copy{padding:20px}
+      .hero-media figcaption{flex-direction:column}
+      .summary-grid,.kpi-grid,.appendix-grid{grid-template-columns:1fr}
+      .section{padding:22px 0}
+      .hrow{grid-template-columns:1fr}
+      .modal-panel{width:min(calc(100% - 16px), 1320px);margin:8px auto;max-height:95vh}
+      .modal-stage{min-height:320px}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell nav">
+      <a class="brand" href="#top" aria-label="PANDU Digital Appendix">
+        <img src="assets/logo-pandu.png" alt="Logo PANDU" />
+      </a>
+      <nav class="menu">
+        <a href="#overview">Overview</a>
+        <a href="#survey">Survei</a>
+        <a href="#finance">Finansial</a>
+        <a href="#appendices">Lampiran</a>
+        <a class="btn btn-lime" data-live-link href="https://pandu-page.vercel.app/">Buka PANDU Web →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero shell" id="overview">
+      <div class="hero-grid">
+        <article class="card hero-copy">
+          <div class="eyebrow">PANDU · Smart Survival Bracelet & Mountain Safety Infrastructure</div>
+          <h1><span class="brandword">PANDU</span><br/>Selalu ada arah pulang.</h1>
+          <p class="lead">Lampiran digital ini merangkum identitas visual, validasi pasar awal, proyeksi finansial, dan materi pendukung proposal PANDU. Logo sudah diperjelas, area preview dibuat lebih bersih, dan seluruh gambar PNG kini ditampilkan di latar yang terang agar lebih enak dibaca.</p>
+          <div class="chip-row">
+            <span class="chip">PPG + Accelerometer</span>
+            <span class="chip">Adaptive Alarm</span>
+            <span class="chip">LED Compass</span>
+            <span class="chip">GNSS + LoRaWAN</span>
+            <span class="chip">BLE Locator</span>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#appendices">Jelajahi Lampiran</a>
+            <a class="btn btn-secondary" data-live-link href="https://pandu-page.vercel.app/">Lihat Landing Page</a>
+          </div>
+        </article>
+        <figure class="card hero-media">
+          <div class="shot">
+            <img src="assets/web-preview.png" alt="Preview landing page PANDU" />
+            <figcaption>
+              <strong>Preview landing page PANDU</strong>
+              <span>Ketika tombol dibuka, halaman ini akan menampilkan loading overlay singkat sebelum diarahkan ke website live di <b>pandu-page.vercel.app</b>.</span>
+            </figcaption>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="summary shell">
+      <div class="summary-grid">
+        <div class="summary-item"><strong>138</strong><span>respons pada validasi pengguna awal.</span></div>
+        <div class="summary-item"><strong>6</strong><span>visual survei untuk melihat pola kebutuhan pengguna.</span></div>
+        <div class="summary-item"><strong>6</strong><span>visual finansial untuk memudahkan pembacaan proyeksi bisnis.</span></div>
+        <div class="summary-item"><strong>15</strong><span>lampiran visual pendukung proposal.</span></div>
+      </div>
+    </section>
+
+    <section class="section shell" id="survey">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Validasi pengguna</div>
+          <h2>Ringkasan survei awal</h2>
+          <p>Data berikut merangkum sinyal kebutuhan pasar: masalah konektivitas, persepsi manfaat keselamatan, minat penggunaan, preferensi fitur, willingness to pay, dan dukungan terhadap pilot PANDU.</p>
+        </div>
+      </div>
+      <div class="chart-grid" id="surveyCharts"></div>
+    </section>
+
+    <section class="section shell" id="finance">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Proyeksi bisnis</div>
+          <h2>Ringkasan finansial</h2>
+          <p>Visual ini membantu juri membaca arah pertumbuhan pendapatan, profitabilitas, volume transaksi, struktur pendanaan, hingga sensitivitas volume tahun pertama.</p>
+        </div>
+      </div>
+      <div class="kpi-grid" id="kpiGrid"></div>
+      <div class="chart-grid" id="financeCharts"></div>
+    </section>
+
+    <section class="section shell" id="appendices">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Lampiran visual</div>
+          <h2>Lampiran pendukung proposal</h2>
+          <p>Seluruh preview di bawah menggunakan kartu dan latar terang supaya logo atau file PNG tetap jelas. Klik kartu untuk membuka tampilan detail yang lebih besar.</p>
+        </div>
+      </div>
+      <div class="filterbar" id="filters"></div>
+      <div class="appendix-grid" id="appendixGrid"></div>
+    </section>
+  </main>
+
+  <footer class="footer shell">
+    <div class="card footer-card">
+      <div>
+        <strong>PANDU Digital Appendix</strong><br/>
+        <span>Versi perbaikan: logo diperjelas, preview lebih rapi, dan PNG ditampilkan di background terang.</span>
+      </div>
+      <a class="btn btn-primary" data-live-link href="https://pandu-page.vercel.app/">Buka PANDU Web</a>
+    </div>
+  </footer>
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="overlay"></div>
+    <div class="modal-panel">
+      <div class="modal-media">
+        <div class="modal-stage"><img id="modalImg" alt="Lampiran PANDU" /></div>
+      </div>
+      <div class="modal-copy">
+        <button class="close" id="closeModal" aria-label="Tutup">×</button>
+        <div class="eyebrow" id="modalId">A01 · Identitas</div>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+        <div class="relevance">
+          <div class="ttl">Relevansi untuk proposal</div>
+          <div id="modalRel"></div>
+        </div>
+        <div class="modal-actions">
+          <a class="btn btn-primary" data-live-link href="https://pandu-page.vercel.app/">Buka PANDU Web ↗</a>
+          <button class="btn btn-secondary" id="closeModalAlt">Kembali ke lampiran</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-box">
+      <div class="loader-card">
+        <div class="loader-mark"><img src="assets/logo-mark.png" alt="PANDU" /></div>
+        <div class="spinner"></div>
+        <h4>Menyiapkan arah pulang…</h4>
+        <p>Menghubungkan gelang, jaringan kawasan, Ranger, dan Pusat Komando. Kamu akan diarahkan ke landing page PANDU sebentar lagi.</p>
+        <div class="loader-sub" id="loaderSub">Memuat navigasi yang lebih aman untuk pendakian.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  const CONFIG = { liveUrl: 'https://pandu-page.vercel.app/' };
+
+  const DATA = {
+    survey: [
+      {
+        type:'bars', title:'Pengalaman sinyal seluler lemah atau hilang',
+        subtitle:'Frekuensi kendala konektivitas saat berada di gunung atau kawasan outdoor',
+        labels:['Tidak pernah','Jarang','Kadang-kadang','Sering'], values:[0.7,18.1,42.8,38.4],
+        note:'Sebanyak 81,2% respons berada pada kategori kadang-kadang atau sering mengalami sinyal lemah atau hilang. Pola ini mendukung kebutuhan arsitektur keselamatan yang tidak bergantung pada jaringan seluler pribadi sebagai satu-satunya jalur komunikasi.'
+      },
+      {
+        type:'bars', title:'Kepentingan perangkat keselamatan tambahan',
+        subtitle:'Penilaian terhadap lapisan keselamatan tambahan ketika koneksi seluler terbatas',
+        labels:['1 Tidak penting','2 Kurang penting','3 Cukup penting','4 Penting','5 Sangat penting'], values:[0.7,2.2,15.9,26.8,54.3],
+        note:'Sebanyak 81,1% respons menilai perangkat keselamatan tambahan penting atau sangat penting. Hasil ini menunjukkan penerimaan awal yang kuat terhadap fungsi keselamatan tambahan dalam konteks pendakian.'
+      },
+      {
+        type:'bars', title:'Ketertarikan menggunakan PANDU',
+        subtitle:'Minat penggunaan setelah responden memperoleh penjelasan konsep PANDU',
+        labels:['1 Tidak tertarik','2 Kurang tertarik','3 Cukup tertarik','4 Tertarik','5 Sangat tertarik'], values:[0,1.4,20.3,31.9,46.4],
+        note:'Sebanyak 78,3% respons berada pada kategori tertarik atau sangat tertarik. Minat tersebut menjadi dasar untuk menguji penerimaan produk melalui pilot yang terbatas, terukur, dan mudah dievaluasi.'
+      },
+      {
+        type:'bars', title:'Fitur yang dinilai paling bernilai',
+        subtitle:'Prioritas fungsi PANDU berdasarkan pilihan responden',
+        labels:['GNSS breadcrumb + LoRaWAN','Sensor Fusion','BLE Locator + locator sound','Manual SOS ≥ 3 detik','LED Compass'], values:[31.9,24.6,20.3,18.1,5.1],
+        note:'GNSS breadcrumb dan LoRaWAN menjadi fitur dengan pilihan tertinggi, disusul Sensor Fusion dan BLE Locator. Distribusi ini menegaskan bahwa komunikasi, deteksi kondisi berisiko, dan dukungan pencarian menjadi fungsi yang paling diprioritaskan.'
+      },
+      {
+        type:'bars', title:'Willingness to Pay per perjalanan',
+        subtitle:'Rentang biaya tambahan yang dinilai wajar untuk layanan keselamatan PANDU',
+        labels:['< Rp20.000','Rp20.000–Rp29.999','Rp30.000–Rp39.999','Rp40.000–Rp49.999','≥ Rp50.000'], values:[12.3,30.4,42.0,8.7,6.5],
+        note:'Sebanyak 72,4% respons berada pada rentang Rp20.000 hingga Rp39.999 per perjalanan. Rentang tersebut relevan sebagai referensi awal pengujian harga, dengan tetap mempertimbangkan skema komersial B2G dan sensitivitas biaya pengguna.'
+      },
+      {
+        type:'bars', title:'Dukungan terhadap pilot PANDU di TNGGP',
+        subtitle:'Sikap terhadap pilot setelah uji teknis, SOP, dan kesiapan Ranger serta SAR',
+        labels:['1 Sangat tidak mendukung','2 Tidak mendukung','3 Netral','4 Mendukung','5 Sangat mendukung'], values:[0,4.3,17.4,26.1,52.2],
+        note:'Sebanyak 78,3% respons mendukung atau sangat mendukung pilot PANDU di TNGGP. Dukungan ini sejalan dengan pendekatan implementasi bertahap yang menempatkan uji teknis, kesiapan SOP, dan koordinasi Ranger serta SAR sebelum perluasan layanan.'
+      }
+    ],
+    kpis:[
+      {label:'Pendanaan awal', value:'Rp1,10 miliar', detail:'Base case'},
+      {label:'Transaksi 2027E', value:'35.000', detail:'Target SOM tahun pertama'},
+      {label:'Pendapatan 2027E', value:'Rp1,749 miliar', detail:'Total revenue'},
+      {label:'EBITDA 2027E', value:'Rp651,5 juta', detail:'Margin 37,2%'},
+      {label:'IRR', value:'35,8%', detail:'Base case'},
+      {label:'Payback', value:'2,55 tahun', detail:'Pemulihan cumulative FCF'}
+    ],
+    finance:[
+      {
+        type:'bars', title:'Pertumbuhan pendapatan 2027E–2031E', subtitle:'Total revenue dalam miliar rupiah',
+        labels:['2027E','2028E','2029E','2030E','2031E'], values:[1.749,2.30875,2.86425,3.41975,4.109], valueFmt:v=>'Rp '+v.toFixed(3).replace('.',',')+' miliar', alt:true,
+        note:'Pendapatan base case meningkat dari Rp1,749 miliar pada 2027E menjadi Rp4,109 miliar pada 2031E. Kenaikan ditopang oleh pertumbuhan transaksi, perluasan koridor, dan pendapatan layanan pendukung.'
+      },
+      {
+        type:'lines', title:'Profitabilitas operasi', subtitle:'EBITDA dan laba bersih dalam miliar rupiah',
+        labels:['2027E','2028E','2029E','2030E','2031E'],
+        series:[
+          {name:'EBITDA', values:[0.6515,0.82625,1.00125,1.17625,1.433]},
+          {name:'Laba bersih', values:[0.33657,0.458575,0.506675,0.730925,0.85904]}
+        ],
+        note:'EBITDA meningkat dari Rp651,5 juta menjadi Rp1,433 miliar, sementara laba bersih meningkat dari Rp336,6 juta menjadi Rp859,0 juta. Model mempertahankan EBITDA margin sekitar 34% hingga 37% sepanjang periode proyeksi.'
+      },
+      {
+        type:'lines', title:'Free cash flow dan pemulihan investasi', subtitle:'Arus kas bebas tahunan dan cumulative free cash flow dalam miliar rupiah',
+        labels:['2027E','2028E','2029E','2030E','2031E'], includeZero:true,
+        series:[
+          {name:'Free Cash Flow', values:[0.46659,0.345713,0.524732,0.626482,0.804422]},
+          {name:'Cumulative FCF', values:[-0.63341,-0.287697,0.237035,0.863517,1.667938]}
+        ],
+        note:'Cumulative free cash flow beralih positif pada 2029E. Pola tersebut konsisten dengan estimasi payback sekitar 2,55 tahun pada base case.'
+      },
+      {
+        type:'bars', title:'Pertumbuhan transaksi berbayar', subtitle:'Paid rentals per tahun',
+        labels:['2027E','2028E','2029E','2030E','2031E'], values:[35000,50000,65000,80000,100000], valueFmt:v=>v.toLocaleString('id-ID')+' trx', alt:true,
+        note:'Volume transaksi meningkat dari 35.000 pada 2027E menjadi 100.000 pada 2031E. Dalam model yang sama, jumlah koridor aktif berkembang dari satu menjadi lima koridor.'
+      },
+      {
+        type:'donut', title:'Alokasi pendanaan awal', subtitle:'Distribusi penggunaan dana dari envelope Rp1,10 miliar',
+        labels:['Hardware dan charging hub','Firmware, dashboard, API','Testing dan validasi','Logistik dan sanitasi','Replacement dan spare parts','Tim, legal, tender'], values:[35,25,12,10,8,10],
+        colors:['#113867','#1e5da0','#3d8dd0','#16a085','#7dcf72','#f1aa32'],
+        note:'Sebanyak 60% pendanaan awal diarahkan pada pembangunan aset fisik dan produk digital. Sisanya menopang pengujian, kesiapan operasi, cadangan aset, serta kapasitas tim dan tata kelola kontrak.'
+      },
+      {
+        type:'horizontal', title:'Sensitivitas volume tahun pertama', subtitle:'Core rental revenue pada empat skenario volume, dalam miliar rupiah',
+        labels:['Stress 20.000','Downside 25.000','Base 35.000','Upside 45.000'], values:[0.518,0.6475,0.9065,1.1655],
+        note:'Skenario menunjukkan rentang core rental revenue dari Rp518 juta hingga Rp1,166 miliar tanpa mengubah net service revenue Rp25.900 per transaksi. Base case menggunakan anchor SOM 35.000 transaksi dengan core rental revenue Rp906,5 juta.'
+      }
+    ],
+    appendices:[
+      {id:'A01',category:'Identitas',image:'assets/appendices/identity-logo.png',title:'PANDU Visual Identity',short:'Logo PANDU yang sudah diperjelas dan ditampilkan di latar terang.',description:'Lampiran ini menampilkan identitas visual utama PANDU dengan tampilan yang lebih bersih. Pendekatan ini menegaskan positioning PANDU sebagai sistem keselamatan pendakian yang modern, terarah, dan mudah dikenali.',relevance:'Identitas visual yang jelas membantu proposal tampil lebih konsisten di deck, web, dan materi implementasi.'},
+      {id:'A02',category:'Analisis',image:'assets/appendices/pestel-analysis.png',title:'PESTEL Analysis',short:'Ringkasan faktor eksternal yang memengaruhi implementasi PANDU.',description:'Analisis PESTEL merangkum faktor politik, ekonomi, sosial, teknologi, lingkungan, dan legal yang relevan terhadap model bisnis serta konteks operasi PANDU.',relevance:'Membantu juri melihat bahwa peluang dan risiko PANDU dibaca dari lingkungan eksternal yang nyata.'},
+      {id:'A03',category:'Analisis',image:'assets/appendices/analisis-kompetitor.png',title:'Analisis Kompetitor',short:'Pemetaan alternatif pembanding dan celah diferensiasi.',description:'Visual ini membandingkan PANDU dengan solusi lain dari sisi fungsi inti, pendekatan layanan, dan nilai unik di konteks pendakian.',relevance:'Menjelaskan posisi kompetitif PANDU dan alasan mengapa proposisinya relevan.'},
+      {id:'A04',category:'Strategi',image:'assets/appendices/tows.png',title:'TOWS Matrix',short:'Terjemahan strategi dari faktor internal dan eksternal.',description:'Matriks TOWS menghubungkan kekuatan, kelemahan, peluang, dan ancaman untuk membentuk opsi strategi yang lebih operasional.',relevance:'Memperlihatkan bagaimana temuan analisis diubah menjadi keputusan strategi yang bisa dieksekusi.'},
+      {id:'A05',category:'Pasar',image:'assets/appendices/tam-sam-som.png',title:'TAM · SAM · SOM',short:'Visual estimasi pasar potensial, pasar terlayani, dan target tahun awal.',description:'Lampiran ini menampilkan pendekatan sizing pasar untuk membingkai potensi komersial dan fokus implementasi awal PANDU.',relevance:'Penting untuk menunjukkan bahwa target pertumbuhan dibuat bertahap dan tetap realistis.'},
+      {id:'A06',category:'Finansial',image:'assets/appendices/initial-cost.png',title:'Initial Cost Structure',short:'Rincian kebutuhan biaya awal implementasi.',description:'Visual biaya awal memperlihatkan komponen investasi kunci seperti perangkat, pengembangan sistem, pengujian, dan dukungan operasional awal.',relevance:'Membantu menghubungkan kebutuhan pendanaan dengan aktivitas yang benar-benar dibutuhkan di fase awal.'},
+      {id:'A07',category:'Strategi',image:'assets/appendices/go-to-market.png',title:'Go-to-Market Plan',short:'Tahapan masuk pasar dan prioritas komersialisasi.',description:'Strategi go-to-market merangkum siapa yang disasar lebih dulu, bagaimana produk diuji, serta bagaimana layanan dibawa menuju adopsi yang lebih luas.',relevance:'Menunjukkan jalur komersialisasi dari pilot menuju skala yang lebih besar.'},
+      {id:'A08',category:'Kemitraan',image:'assets/appendices/stakeholder-mapping.png',title:'Stakeholder Mapping',short:'Pemetaan pihak kunci dalam ekosistem pendakian dan keselamatan.',description:'Lampiran ini merangkum aktor yang berpengaruh pada keberhasilan implementasi, mulai dari pengelola kawasan hingga Ranger, SAR, dan pengguna.',relevance:'Menekankan bahwa PANDU dibangun sebagai layanan kolaboratif, bukan hanya perangkat.'},
+      {id:'A09',category:'Operasional',image:'assets/appendices/mekanisme-1.png',title:'Mekanisme Operasional 1',short:'Alur dasar integrasi layanan PANDU dalam perjalanan pendakian.',description:'Visual ini menampilkan proses mulai dari assignment perangkat, monitoring, hingga hubungan dengan pusat komando.',relevance:'Membantu juri memahami alur operasional layanan secara cepat.'},
+      {id:'A10',category:'Operasional',image:'assets/appendices/mekanisme-2.png',title:'Mekanisme Operasional 2',short:'Lanjutan alur operasional dan hubungan antarkomponen sistem.',description:'Diagram lanjutan memperjelas sinkronisasi wearable, gateway, dashboard, serta peran pengelola kawasan saat operasi berjalan.',relevance:'Menunjukkan bahwa sistem PANDU didesain menyatu dengan operasi lapangan.'},
+      {id:'A11',category:'Operasional',image:'assets/appendices/emergency-flow.png',title:'Emergency Response Flow',short:'Respons darurat ketika terdeteksi kondisi berisiko.',description:'Lampiran ini memvisualisasikan langkah-langkah respons ketika sistem mendeteksi keadaan darurat atau sinyal bahaya.',relevance:'Sangat penting untuk membuktikan bahwa value PANDU tidak berhenti di deteksi, tetapi lanjut ke respons.'},
+      {id:'A12',category:'Operasional',image:'assets/appendices/porter-flow.png',title:'Porter & Field Support Flow',short:'Skema dukungan lapangan dan peran pihak pendukung.',description:'Visual ini menjelaskan bagaimana dukungan lapangan dapat diselaraskan dalam ekosistem layanan keselamatan.',relevance:'Memberi gambaran bahwa penerapan PANDU tetap mempertimbangkan realitas operasi di medan pendakian.'},
+      {id:'A13',category:'Risiko',image:'assets/appendices/risk-mitigation.png',title:'Risk Register & Mitigation',short:'Pemetaan risiko utama beserta strategi mitigasinya.',description:'Lampiran risiko merangkum tantangan utama implementasi dan langkah mitigasi yang disiapkan sejak awal.',relevance:'Penting untuk menunjukkan bahwa proposal memikirkan risiko dan tidak hanya berfokus pada peluang.'},
+      {id:'A14',category:'Dampak',image:'assets/appendices/sdgs.png',title:'Keterkaitan dengan SDGs',short:'Hubungan PANDU dengan tujuan pembangunan berkelanjutan.',description:'Visual ini menghubungkan PANDU dengan dampak sosial, keselamatan, inovasi, dan keberlanjutan destinasi.',relevance:'Mendukung narasi bahwa PANDU memiliki dampak yang lebih luas dari sisi keselamatan dan tata kelola wisata alam.'},
+      {id:'A15',category:'Timeline',image:'assets/appendices/gantt-chart.png',title:'Roadmap & Gantt Chart',short:'Timeline implementasi dari persiapan hingga eksekusi.',description:'Lampiran timeline memperlihatkan urutan aktivitas yang diperlukan untuk mewujudkan pilot dan persiapan scale-up.',relevance:'Memperjelas bahwa rencana implementasi disusun bertahap dan dapat dipantau progresnya.'}
+    ]
+  };
+
+  const surveyRoot = document.getElementById('surveyCharts');
+  const financeRoot = document.getElementById('financeCharts');
+  const kpiRoot = document.getElementById('kpiGrid');
+  const appendixRoot = document.getElementById('appendixGrid');
+  const filtersRoot = document.getElementById('filters');
+  const modal = document.getElementById('modal');
+  const modalImg = document.getElementById('modalImg');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalDesc = document.getElementById('modalDesc');
+  const modalRel = document.getElementById('modalRel');
+  const modalId = document.getElementById('modalId');
+  const closeModal = () => modal.classList.remove('open');
+  document.getElementById('closeModal').onclick = closeModal;
+  document.getElementById('closeModalAlt').onclick = closeModal;
+  modal.querySelector('.overlay').onclick = closeModal;
+  document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeModal(); });
+
+  function formatPct(v){ return String(v).replace('.',',') + '%'; }
+  function el(tag, cls, html){ const n = document.createElement(tag); if(cls) n.className = cls; if(html !== undefined) n.innerHTML = html; return n; }
+
+  function renderBarsChart(item){
+    const card = el('article','card chart-card');
+    card.append(el('h3','chart-title',item.title), el('div','chart-sub',item.subtitle));
+    const box = el('div','bars'); box.style.setProperty('--n', item.values.length);
+    const max = Math.max(...item.values);
+    item.values.forEach((v,i)=>{
+      const wrap = el('div','bar-wrap');
+      const track = el('div','bar-track');
+      const bar = el('div','bar'+(item.alt?' alt':''));
+      bar.style.height = Math.max((v/max)*100, v>0?2:0) + '%';
+      const val = el('span','v', item.valueFmt ? item.valueFmt(v) : formatPct(v));
+      bar.appendChild(val); track.appendChild(bar);
+      wrap.append(track, el('div','bar-label', item.labels[i]));
+      box.appendChild(wrap);
+    });
+    card.append(box, el('div','note', item.note));
+    return card;
+  }
+
+  function renderHorizontalChart(item){
+    const card = el('article','card chart-card');
+    card.append(el('h3','chart-title',item.title), el('div','chart-sub',item.subtitle));
+    const max = Math.max(...item.values);
+    const box = el('div','hbars');
+    item.values.forEach((v,i)=>{
+      const row = el('div','hrow');
+      const lab = el('div','lab',item.labels[i]);
+      const track = el('div','htrack');
+      const fill = el('div','hfill'); fill.style.width=((v/max)*100)+'%'; track.appendChild(fill);
+      const val = el('div','hval','Rp '+v.toFixed(4).replace(/0+$/,'').replace(/\.$/,'').replace('.',',')+' miliar');
+      row.append(lab,track,val); box.appendChild(row);
+    });
+    card.append(box, el('div','note', item.note));
+    return card;
+  }
+
+  function pathFromValues(values, width, height, min, max){
+    const padX = 44, padTop = 20, padBottom = 36; const plotW = width - padX - 16; const plotH = height - padTop - padBottom;
+    return values.map((v,idx)=>{
+      const x = padX + (idx * plotW / (values.length - 1));
+      const y = padTop + ((max - v) / (max - min || 1)) * plotH;
+      return [x,y];
+    });
+  }
+
+  function renderLinesChart(item){
+    const card = el('article','card chart-card');
+    card.append(el('h3','chart-title',item.title), el('div','chart-sub',item.subtitle));
+    const legend = el('div','legend');
+    legend.innerHTML = `<span><i style="background:#0f4c92"></i>${item.series[0].name}</span><span><i style="background:#27a884"></i>${item.series[1].name}</span>`;
+    card.appendChild(legend);
+    const box = el('div','linebox');
+    const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    const width = 560, height = 255;
+    svg.setAttribute('viewBox',`0 0 ${width} ${height}`);
+    const allVals = item.series.flatMap(s=>s.values);
+    let min = Math.min(...allVals), max = Math.max(...allVals);
+    if(item.includeZero){ min = Math.min(min, 0); max = Math.max(max, 0); }
+    const gridVals = [0,1,2,3,4].map(i => min + (max-min)*(i/4));
+    gridVals.forEach(v=>{
+      const y = 20 + ((max-v)/(max-min||1))*(height-56);
+      const line = document.createElementNS(svg.namespaceURI,'line'); line.setAttribute('x1',44); line.setAttribute('x2',width-16); line.setAttribute('y1',y); line.setAttribute('y2',y); line.setAttribute('class','gridline'); svg.appendChild(line);
+      const txt = document.createElementNS(svg.namespaceURI,'text'); txt.setAttribute('x',0); txt.setAttribute('y',y+4); txt.setAttribute('class','axislabel'); txt.textContent = v.toFixed(1).replace('.',','); svg.appendChild(txt);
+    });
+    if(item.includeZero && min < 0 && max > 0){
+      const y0 = 20 + ((max-0)/(max-min||1))*(height-56);
+      const z = document.createElementNS(svg.namespaceURI,'line'); z.setAttribute('x1',44); z.setAttribute('x2',width-16); z.setAttribute('y1',y0); z.setAttribute('y2',y0); z.setAttribute('class','zero-line'); svg.appendChild(z);
+    }
+    const pointsA = pathFromValues(item.series[0].values, width, height, min, max);
+    const pointsB = pathFromValues(item.series[1].values, width, height, min, max);
+    const pA = document.createElementNS(svg.namespaceURI,'polyline'); pA.setAttribute('class','line-a'); pA.setAttribute('points', pointsA.map(p=>p.join(',')).join(' '));
+    const pB = document.createElementNS(svg.namespaceURI,'polyline'); pB.setAttribute('class','line-b'); pB.setAttribute('points', pointsB.map(p=>p.join(',')).join(' '));
+    svg.append(pA,pB);
+    [pointsA, pointsB].forEach((seriesPoints, idx)=>{
+      seriesPoints.forEach((p, i)=>{
+        const c = document.createElementNS(svg.namespaceURI,'circle'); c.setAttribute('cx',p[0]); c.setAttribute('cy',p[1]); c.setAttribute('r',4.5); c.setAttribute('class', idx===0 ? 'point-a':'point-b'); svg.appendChild(c);
+        if(idx===0){ const t = document.createElementNS(svg.namespaceURI,'text'); t.setAttribute('x',p[0]); t.setAttribute('y',height-10); t.setAttribute('text-anchor','middle'); t.setAttribute('class','axislabel'); t.textContent = item.labels[i]; svg.appendChild(t); }
+      });
+    });
+    box.appendChild(svg); card.append(box, el('div','note',item.note)); return card;
+  }
+
+  function renderDonutChart(item){
+    const card = el('article','card chart-card');
+    card.append(el('h3','chart-title',item.title), el('div','chart-sub',item.subtitle));
+    const wrap = el('div','donut-wrap');
+    const svg = document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.setAttribute('viewBox','0 0 220 220'); svg.setAttribute('class','donut');
+    const base = document.createElementNS(svg.namespaceURI,'circle'); base.setAttribute('class','donut-base'); base.setAttribute('cx','110'); base.setAttribute('cy','110'); base.setAttribute('r','76'); svg.appendChild(base);
+    const circumference = 2 * Math.PI * 76; let offset = 0;
+    item.values.forEach((v,idx)=>{
+      const c = document.createElementNS(svg.namespaceURI,'circle');
+      c.setAttribute('cx','110'); c.setAttribute('cy','110'); c.setAttribute('r','76'); c.setAttribute('transform','rotate(-90 110 110)');
+      c.setAttribute('stroke', item.colors[idx]); c.setAttribute('stroke-dasharray', `${(v/100)*circumference} ${circumference}`); c.setAttribute('stroke-dashoffset', -offset); offset += (v/100)*circumference;
+      svg.appendChild(c);
+    });
+    const txt = document.createElementNS(svg.namespaceURI,'text'); txt.setAttribute('x','110'); txt.setAttribute('y','102'); txt.setAttribute('text-anchor','middle'); txt.setAttribute('style','font-size:18px;font-weight:800;fill:#16324f'); txt.textContent='Rp1,10'; svg.appendChild(txt);
+    const txt2 = document.createElementNS(svg.namespaceURI,'text'); txt2.setAttribute('x','110'); txt2.setAttribute('y','124'); txt2.setAttribute('text-anchor','middle'); txt2.setAttribute('style','font-size:13px;font-weight:700;fill:#688099'); txt2.textContent='miliar'; svg.appendChild(txt2);
+    wrap.appendChild(svg);
+    const lg = el('div','dlegend');
+    item.labels.forEach((lab,idx)=>{ lg.innerHTML += `<div class="item"><span class="sw" style="background:${item.colors[idx]}"></span><span>${lab}</span><strong>${item.values[idx]}%</strong></div>`; });
+    wrap.appendChild(lg);
+    card.append(wrap, el('div','note',item.note)); return card;
+  }
+
+  DATA.survey.forEach(item=> surveyRoot.appendChild(renderBarsChart(item)) );
+  DATA.kpis.forEach(k => {
+    const card = el('article','kpi');
+    card.innerHTML = `<div class="label">${k.label}</div><div class="value">${k.value}</div><div class="detail">${k.detail}</div>`;
+    kpiRoot.appendChild(card);
+  });
+  DATA.finance.forEach(item=>{
+    const renderer = item.type === 'bars' ? renderBarsChart : item.type === 'lines' ? renderLinesChart : item.type === 'donut' ? renderDonutChart : renderHorizontalChart;
+    financeRoot.appendChild(renderer(item));
+  });
+
+  let activeCategory = 'Semua';
+  const categories = ['Semua', ...new Set(DATA.appendices.map(a=>a.category))];
+  function renderFilters(){
+    filtersRoot.innerHTML='';
+    categories.forEach(cat=>{
+      const btn = el('button','filter'+(cat===activeCategory?' active':''),cat);
+      btn.onclick=()=>{activeCategory=cat;renderFilters();renderAppendices();};
+      filtersRoot.appendChild(btn);
+    });
+  }
+  function openAppendix(item){
+    modal.classList.add('open');
+    modalImg.src=item.image; modalImg.alt=item.title;
+    modalTitle.textContent=item.title;
+    modalDesc.textContent=item.description;
+    modalRel.textContent=item.relevance;
+    modalId.textContent=`${item.id} · ${item.category}`;
+  }
+  function renderAppendices(){
+    appendixRoot.innerHTML='';
+    DATA.appendices.filter(a=>activeCategory==='Semua' || a.category===activeCategory).forEach(item=>{
+      const card = el('article','card appendix-card');
+      const thumb = el('div','appendix-thumb');
+      const image = document.createElement('img'); image.src=item.image; image.alt=item.title; thumb.appendChild(image);
+      const body = el('div','appendix-body');
+      body.innerHTML = `<span class="badge">${item.id} · ${item.category}</span><h3>${item.title}</h3><p>${item.short}</p>`;
+      card.append(thumb,body); card.onclick=()=>openAppendix(item); appendixRoot.appendChild(card);
+    });
+  }
+  renderFilters(); renderAppendices();
+
+  const loader = document.getElementById('loader');
+  const loaderSub = document.getElementById('loaderSub');
+  const loaderMsgs = [
+    'Memuat navigasi yang lebih aman untuk pendakian.',
+    'Menyiapkan koneksi ke Pusat Komando PANDU.',
+    'Mengecek arah, sinyal, dan kesiapan perjalanan.'
+  ];
+  let loaderIndex = 0, loaderTimer;
+  function startLoader(){
+    loader.classList.add('open');
+    loaderIndex=0; loaderSub.textContent = loaderMsgs[0];
+    loaderTimer = setInterval(()=>{ loaderIndex=(loaderIndex+1)%loaderMsgs.length; loaderSub.textContent=loaderMsgs[loaderIndex]; }, 900);
+  }
+  function stopLoader(){ clearInterval(loaderTimer); loader.classList.remove('open'); }
+  document.querySelectorAll('[data-live-link]').forEach(link=>{
+    link.addEventListener('click', (e)=>{
+      e.preventDefault();
+      const href = link.getAttribute('href') || CONFIG.liveUrl;
+      startLoader();
+      setTimeout(()=>{ window.location.href = href; }, 1200);
+    });
+  });
+  </script>
+</body>
+</html>
